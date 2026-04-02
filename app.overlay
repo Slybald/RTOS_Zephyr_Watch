@@ -1,0 +1,127 @@
+/*
+ * Copyright (c) 2024 STMicroelectronics
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/ {
+    chosen {
+        zephyr,display = &adafruit_2_8_tft_touch_v2_ili9340;
+        zephyr,touch = &tsc2007_adafruit_2_8_tft_touch_v2;
+    };
+
+    touch_router: touch-router {
+        compatible = "connected-watch,touch-router";
+        input = <&tsc2007_adafruit_2_8_tft_touch_v2>;
+        status = "okay";
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        display_backlight: display_backlight {
+            gpios = <&arduino_header ARDUINO_HEADER_R3_D3 GPIO_ACTIVE_HIGH>;
+            label = "display_backlight";
+        };
+    };
+};
+
+&{/lvgl_pointer} {
+    /* The touch router proxy preserves calibrated panel coordinates and lets
+     * lvgl_pointer apply the display rotation without inheriting shield
+     * swap/invert rules. */
+    input = <&touch_router>;
+    /delete-property/ swap-xy;
+    /delete-property/ invert-x;
+    /delete-property/ invert-y;
+};
+
+/* I2C Pin Configuration for nRF5340DK */
+&pinctrl {
+    /* Arduino I2C bus on D14/D15 for the shield sensors, touchscreen and RTC */
+    i2c1_default: i2c1_default {
+        group1 {
+            /* SDA=P1.02, SCL=P1.03 */
+            psels = <NRF_PSEL(TWIM_SDA, 1, 2)>,
+                    <NRF_PSEL(TWIM_SCL, 1, 3)>;
+            bias-pull-up;
+        };
+    };
+
+    i2c1_sleep: i2c1_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 1, 2)>,
+                    <NRF_PSEL(TWIM_SCL, 1, 3)>;
+            low-power-enable;
+        };
+    };
+};
+
+/* Shared Arduino I2C bus for the shield sensors, touchscreen and external RTC */
+&arduino_i2c {
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+    pinctrl-0 = <&i2c1_default>;
+    pinctrl-1 = <&i2c1_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    rv8263: rv-8263-c8@51 {
+        compatible = "microcrystal,rv-8263-c8";
+        reg = <0x51>;
+        int-gpios = <&gpio0 12 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        status = "okay";
+    };
+};
+
+/* Sensor Configuration (X-NUCLEO-IKS01A3) */
+
+/* LPS22HH Pressure Sensor - Set ODR to 10 Hz */
+&lps22hh_x_nucleo_iks01a3 {
+    odr = <2>;
+};
+
+/* LSM6DSO Accel/Gyro - Set ODR to 26 Hz */
+&lsm6dso_6b_x_nucleo_iks01a3 {
+    accel-odr = <2>;
+    gyro-odr = <2>;
+    accel-range = <0>; /* +/- 2g */
+    gyro-range = <0>;  /* +/- 250 dps */
+};
+
+/* SPI Interface Configuration */
+&arduino_spi {
+    status = "okay";
+};
+
+/* Display Configuration - MODE PAYSAGE UNIQUEMENT */
+&adafruit_2_8_tft_touch_v2_ili9340 {
+    /* rotation=90 : Paysage 320x240 au boot (jamais 0=Portrait) */
+    rotation = <90>;
+};
+
+&arduino_i2c {
+    /* Adafruit documents the default TSC2007 address as 0x48 when ADDR0/ADDR1
+     * jumpers are left open. 0x4a is only selected if ADDR1 is closed. */
+    tsc2007_adafruit_2_8_tft_touch_v2: tsc2007@48 {
+        compatible = "ti,tsc2007";
+        reg = <0x48>;
+        int-gpios = <&arduino_header ARDUINO_HEADER_R3_D2
+                     (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* D2 / PENIRQ */
+        /* Keep raw panel coordinates in their native calibrated space, then let
+         * the touch router and lvgl_pointer apply the display rotation. */
+        screen-width = <240>;
+        screen-height = <320>;
+        raw-x-min = <400>;
+        raw-y-min = <400>;
+        raw-x-max = <3600>;
+        raw-y-max = <3600>;
+        pressure-min = <100>;
+        poll-interval-ms = <20>;
+        status = "okay";
+    };
+};
+
+&ft5336_adafruit_2_8_tft_touch_v2 {
+    status = "disabled";
+};

@@ -1,0 +1,21 @@
+mainmenu "Connected Watch"
+
+source "Kconfig.zephyr"
+
+menu "Connected Watch"
+
+config APP_TOUCH_DIAG
+    bool "Enable verbose touch diagnostics"
+    default n
+    help
+      Enable high-volume INFO logging for touchscreen events.
+      Keep disabled in normal builds because it adds UART noise and latency.
+
+config APP_BLE_CLEAR_BONDS_ON_BOOT
+    bool "Clear BLE bonds on boot"
+    default n
+    help
+      Clear stored Bluetooth bonds during boot for pairing diagnostics.
+      Keep disabled in normal operation.
+
+endmenu

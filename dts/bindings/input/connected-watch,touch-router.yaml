@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Connected Watch touch routing proxy device
+
+compatible: "connected-watch,touch-router"
+
+include: base.yaml
+
+properties:
+  input:
+    type: phandle
+    required: true
+    description: Raw touch input device routed through this proxy.

@@ -1,0 +1,15 @@
+sample:
+  name: Connected Watch
+common:
+  tags:
+    - connected_watch
+  integration_platforms:
+    - nrf5340dk/nrf5340/cpuapp/ns
+  platform_allow:
+    - nrf5340dk/nrf5340/cpuapp/ns
+  extra_args:
+    - "SHIELD=adafruit_2_8_tft_touch_v2;x_nucleo_iks01a3"
+tests:
+  sample.connected_watch.nrf5340dk:
+    tags:
+      - connected_watch

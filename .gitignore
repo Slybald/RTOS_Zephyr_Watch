@@ -1,0 +1,51 @@
+# macOS / local desktop noise
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Zephyr / CMake / Ninja build outputs
+build/
+build-*/
+build-host/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+Makefile
+.ninja_deps
+.ninja_log
+
+# Local IDE / tool metadata
+.vscode/
+.idea/
+.cache/
+*.swp
+*.swo
+
+# nRF Connect local metadata
+*.vscode-nrf-connect.json
+
+# Temporary / generated local outputs
+tmp/
+output/
+_bak/
+
+# LaTeX intermediate files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+
+# Local report / diagram work not shipped with the project repo
+archive/
+diagrams/
+docs/
+report/
