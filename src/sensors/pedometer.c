@@ -22,12 +22,14 @@ bool pedometer_process_sample(struct pedometer_state *state,
                               float ax, float ay, float az,
                               int64_t sample_time_ms)
 {
-    const float magnitude = sqrtf(ax * ax + ay * ay + az * az);
+    float magnitude;
     float dynamic;
 
     if (state == NULL) {
         return false;
     }
+
+    magnitude = sqrtf(ax * ax + ay * ay + az * az);
 
     if (!state->initialized) {
         state->baseline_mag = magnitude;
