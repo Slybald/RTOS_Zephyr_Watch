@@ -62,7 +62,7 @@ dts/          bindings DeviceTree (tactile TSC2007, routeur tactile)
 
 ## Compilation
 
-Depuis un environnement nRF Connect SDK configuré (développé avec la version 3.2.1) :
+Depuis un environnement nRF Connect SDK configuré :
 
 ```sh
 west build --build-dir build -p always -b nrf5340dk/nrf5340/cpuapp/ns . -- -DSHIELD="adafruit_2_8_tft_touch_v2;x_nucleo_iks01a3"
