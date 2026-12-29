@@ -131,7 +131,7 @@ static struct {
 
 static struct {
     bool has_value;
-    int16_t heading_centideg;
+    uint16_t heading_centideg;
 } compass_text_state;
 
 static const char env_text_cud[] = "Environment (text)";
@@ -524,7 +524,7 @@ static ssize_t read_compass_text(struct bt_conn *conn, const struct bt_gatt_attr
 {
     char text[BLE_READABLE_TEXT_MAX_LEN];
     char heading_text[16];
-    int16_t heading_centideg;
+    uint16_t heading_centideg;
     bool has_value;
 
     k_mutex_lock(&mtx_ble, K_FOREVER);
@@ -1082,7 +1082,7 @@ void ble_update_magnetometer(int16_t mx, int16_t my, int16_t mz)
     }
 }
 
-void ble_update_compass(int16_t heading_centideg)
+void ble_update_compass(uint16_t heading_centideg)
 {
     struct bt_conn *conn;
 
