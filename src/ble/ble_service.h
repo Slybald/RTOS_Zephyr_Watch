@@ -62,7 +62,7 @@ void ble_update_magnetometer(int16_t mx, int16_t my, int16_t mz);
  * @brief Update compass heading via BLE notification
  * @param heading_centideg Heading in centidegrees (0..35999)
  */
-void ble_update_compass(int16_t heading_centideg);
+void ble_update_compass(uint16_t heading_centideg);
 
 /**
  * @brief Update step count via BLE notification

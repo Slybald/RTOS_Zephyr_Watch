@@ -23,8 +23,6 @@
 
 LOG_MODULE_REGISTER(controller, CONFIG_LOG_DEFAULT_LEVEL);
 
-#define SENSOR_READ_INTERVAL_ACTIVE_MS 100
-#define SENSOR_READ_INTERVAL_IDLE_MS   2000
 #define TIME_UPDATE_INTERVAL_MS        1000
 
 #define LANDSCAPE_THRESHOLD       5.0f
@@ -525,7 +523,7 @@ static void process_sensor_data(void)
             (int16_t)(snap.magn[0] * 1000.0f),
             (int16_t)(snap.magn[1] * 1000.0f),
             (int16_t)(snap.magn[2] * 1000.0f));
-        ble_update_compass((int16_t)(heading * 100.0f));
+        ble_update_compass((uint16_t)(heading * 100.0f));
     }
 
     if (snap.valid_flags & SNAP_VALID_MOTION) {

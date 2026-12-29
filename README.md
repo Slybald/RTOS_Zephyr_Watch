@@ -92,8 +92,6 @@ Le lien qui sert à l'écriture de l'heure est chiffré, mais pas authentifié.
 
 ## Limites connues
 
-- Après 30 s d'inactivité, les capteurs ne sont lus que toutes les 2 s : presque tous les pas sont perdus jusqu'à la prochaine activité.
-- Le cap envoyé par BLE est faux au-delà de 327,67° (dépassement d'un entier 16 bits signé).
 - Les pas ne sont pas comptés pendant la veille (après 120 s sans pas détecté, bouton ni toucher, et sans connexion BLE) : la lecture des capteurs est arrêtée jusqu'au réveil.
 - Le podomètre est un seuil sur la norme de l'accélération. Il est testé sur un signal synthétique, pas validé sur des marches réelles.
 - La boussole n'a ni calibration ni compensation d'inclinaison.
